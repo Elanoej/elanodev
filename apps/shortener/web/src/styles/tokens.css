@@ -1,0 +1,48 @@
+/* Paleta e tipografia herdadas de apps/web (elano.dev) */
+:root {
+  --bg: #09090b;
+  --glow-purple: rgba(88, 28, 135, 0.22);
+
+  --surface-subtle: rgba(24, 24, 27, 0.42);
+  --surface-panel: rgba(24, 24, 27, 0.60);
+  --surface-elevated: rgba(24, 24, 27, 0.85);
+  --surface-input: rgba(9, 9, 11, 0.78);
+  --surface-modal: #111114;
+
+  --border: rgba(39, 39, 42, 0.85);
+  --border-strong: #3f3f46;
+  --border-purple: rgba(168, 85, 247, 0.36);
+  --border-purple-strong: rgba(168, 85, 247, 0.58);
+
+  --text-strong: #ffffff;
+  --text: #f4f4f5;
+  --text-soft: #e4e4e7;
+  --text-body: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
+
+  --purple-600: #9333ea;
+  --purple-500: #a855f7;
+  --purple-400: #c084fc;
+  --purple-300: #d8b4fe;
+  --purple-200: #e9d5ff;
+  --purple-tint: rgba(168, 85, 247, 0.11);
+  --purple-tint-hover: rgba(168, 85, 247, 0.22);
+
+  --emerald-400: #34d399;
+  --emerald-tint: rgba(52, 211, 153, 0.12);
+  --emerald-border: rgba(52, 211, 153, 0.35);
+
+  --danger-400: #f87171;
+  --danger-tint: rgba(248, 113, 113, 0.10);
+  --danger-border: rgba(248, 113, 113, 0.38);
+
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
