@@ -1,0 +1,32 @@
+---
+import '../styles/global.css'
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Engenharia de Software backend, mobile e sistemas distribuídos por Elano Marcena."
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-purple-500/30 selection:text-purple-200">
+    <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-[#09090b] to-[#09090b]"></div>
+    <slot />
+    
+</body>
+</html>

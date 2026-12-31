@@ -1,0 +1,221 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+interface Project {
+  title: string;
+  tag: string;
+  description: string;
+  metrics?: string;
+  stack: string[];
+  href: string;
+  external?: boolean;
+}
+
+const projects: Project[] = [
+  {
+    title: "EasyBus",
+    tag: "Estudo de Caso • Web",
+    description:
+      "Sistema de monitoramento e consulta de transporte público focado em disponibilidade e acesso rápido no mobile.",
+    metrics: "+10k pageviews registrados",
+    stack: ["TypeScript", "Cloudflare", "Arquitetura Web"],
+    href: "/projetos/easybus",
+  },
+  {
+    title: "go.elanodev.com.br",
+    tag: "Open Source • Go",
+    description:
+      "Encurtador de URLs de alta performance com arquitetura hexagonal, geração de códigos Base62 via crypto/rand e conditional writes no DynamoDB.",
+    stack: ["Go", "AWS DynamoDB", "Hexagonal"],
+    href: "https://go.elanodev.com.br",
+    external: true,
+  },
+  {
+    title: "Status Monitor",
+    tag: "Observabilidade",
+    description:
+      "Painel centralizado para acompanhar uptime, latência e saúde dos serviços do ecossistema elanodev.",
+    stack: ["AWS", "Observabilidade", "S3/CloudFront"],
+    href: "/status",
+  },
+];
+
+const services = [
+  {
+    title: "APIs & Backend Escalável",
+    description:
+      "Arquitetura modular, integrações de pagamento (PIX, webhooks idempotentes) e migrações seguras sem downtime.",
+  },
+  {
+    title: "Apps Mobile (React Native / Expo)",
+    description:
+      "Do zero à publicação em loja, com biometria, notificações push (FCM) e integrações com SDKs nativos.",
+  },
+  {
+    title: "Cloud & Infraestrutura AWS",
+    description:
+      "Deploy automatizado com CI/CD, arquiteturas orientadas a eventos e otimização de custos no Free Tier/produção.",
+  },
+];
+---
+
+<Layout title="Elano Marcena | Engenharia de Software & Sistemas">
+  <header class="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
+    <a href="/" class="font-mono text-lg font-bold tracking-tight text-white">
+      elano<span class="text-purple-400">.dev</span>
+    </a>
+    <nav class="flex items-center gap-6 text-sm text-zinc-400">
+      <a href="#projetos" class="transition hover:text-purple-300">Projetos</a>
+      <a href="#servicos" class="transition hover:text-purple-300">Serviços</a>
+      <a
+        href="https://go.elanodev.com.br"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md border border-purple-500/40 bg-purple-500/10 px-3 py-1.5 font-mono text-xs text-purple-300 transition hover:bg-purple-500/20"
+      >
+        go.elanodev
+      </a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pb-24 pt-12">
+    <!-- Hero -->
+    <section class="max-w-3xl space-y-6">
+      <p class="font-mono text-sm text-purple-400">
+        $ whoami — Software Developer
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        Construo backends resilientes, apps mobile e sistemas em nuvem.
+      </h1>
+      <p class="text-lg leading-relaxed text-zinc-400">
+        Ajudo empresas e projetos a saírem do papel com arquitetura limpa, foco
+        em performance e custos controlados. Experiência prática com{" "}
+        <span class="text-zinc-200">Python (FastAPI)</span>,{" "}
+        <span class="text-zinc-200">Go</span>,{" "}
+        <span class="text-zinc-200">React Native</span> e{" "}
+        <span class="text-zinc-200">AWS</span>.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a
+          href="#contato"
+          class="rounded-lg bg-purple-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-purple-500"
+        >
+          Vamos conversar sobre seu projeto
+        </a>
+        <a
+          href="#projetos"
+          class="rounded-lg border border-zinc-800 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-purple-500/50 hover:text-white"
+        >
+          Ver projetos & estudos de caso
+        </a>
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="mt-24 space-y-8">
+      <div>
+        <h2 class="text-2xl font-semibold text-white">Projetos em Destaque</h2>
+        <p class="mt-1 text-sm text-zinc-400">
+          Sistemas reais, laboratórios em produção e estudos de caso do monorepo.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          projects.map((project) => (
+            <a
+              href={project.href}
+              target={project.external ? "_blank" : undefined}
+              rel={project.external ? "noopener noreferrer" : undefined}
+              class="group flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6 transition hover:border-purple-500/50 hover:bg-zinc-900/80"
+            >
+              <div>
+                <span class="font-mono text-xs text-purple-400">
+                  {project.tag}
+                </span>
+                <h3 class="mt-2 text-lg font-semibold text-white group-hover:text-purple-200">
+                  {project.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                  {project.description}
+                </p>
+                {project.metrics && (
+                  <p class="mt-3 font-mono text-xs text-emerald-400">
+                    ▲ {project.metrics}
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span class="rounded bg-zinc-800/80 px-2 py-1 font-mono text-[11px] text-zinc-300">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="mt-24 space-y-8">
+      <div>
+        <h2 class="text-2xl font-semibold text-white">Como posso ajudar</h2>
+        <p class="mt-1 text-sm text-zinc-400">
+          Desenvolvimento sob medida e consultoria técnica para negócios digitais.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {
+          services.map((service) => (
+            <div class="rounded-xl border border-zinc-800/60 bg-zinc-900/20 p-6">
+              <h3 class="text-base font-semibold text-white">{service.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                {service.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Contato / CTA -->
+    <section
+      id="contato"
+      class="mt-24 rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-900/20 to-zinc-900/40 p-8 sm:p-10"
+    >
+      <div class="max-w-2xl space-y-4">
+        <h2 class="text-2xl font-semibold text-white">
+          Precisa tirar um sistema do papel ou escalar o que já existe?
+        </h2>
+        <p class="text-sm leading-relaxed text-zinc-400">
+          Estou disponível para projetos selecionados, desenvolvimento de MVPs e
+          melhorias de arquitetura backend/mobile.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a
+            href="mailto:contato@elanodev.com.br"
+            class="rounded-lg bg-purple-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-purple-500"
+          >
+            contato@elanodev.com.br
+          </a>
+          <a
+            href="https://github.com/Elanoej"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-purple-500/50 hover:text-white"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
+    © {new Date().getFullYear()} Elano Marcena — Hospedado em AWS S3 & CloudFront.
+  </footer>
+</Layout>
