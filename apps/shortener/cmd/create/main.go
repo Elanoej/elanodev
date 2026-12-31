@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"strings"
 
 	"github.com/Elanoej/elanodev/apps/shortener/internal/shortener"
 	"github.com/Elanoej/elanodev/apps/shortener/internal/storage"
@@ -48,7 +49,7 @@ func (a *app) handler(ctx context.Context, req events.APIGatewayV2HTTPRequest) (
 	return jsonResponse(http.StatusCreated, createResponse{
 		Code:        code,
 		ShortURL:    a.baseUrl + "/" + code,
-		OriginalURL: body.URL,
+		OriginalURL: strings.TrimSpace(body.URL),
 	}), nil
 
 }
