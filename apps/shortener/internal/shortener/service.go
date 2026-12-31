@@ -13,7 +13,7 @@ import (
 var (
 	ErrInvalidURL        = errors.New("invalid URL: must be a valid http or https URL")
 	ErrInvalidCode       = errors.New("invalid custom code: use 3-32 alphanumeric characters, '-' or '_'")
-	ErrCodeAlreadyExists = errors.New("short code already exsits")
+	ErrCodeAlreadyExists = errors.New("short code already exists")
 	ErrNotFound          = errors.New("short code not found")
 )
 
@@ -92,7 +92,7 @@ func (s *Service) Resolve(ctx context.Context, code, userAgent string) (string, 
 
 	originalURL, err := s.repo.GetOriginalURL(ctx, cleanCode)
 	if err != nil {
-		return "", nil
+		return "", err
 	}
 
 	if s.publisher != nil {
