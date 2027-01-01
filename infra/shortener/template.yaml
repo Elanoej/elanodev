@@ -47,6 +47,27 @@ Resources:
             Path: /links
             Method: POST
 
+  RedirectLinkFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: go1.x
+    Properties:
+      CodeUri: ../../apps/shortener/cmd/redirect
+      Handler: bootstrap
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref LinksTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref LinksTable
+      Events:
+        RedirectRoute:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ShortenerApi
+            Path: /{code}
+            Method: GET
+
 Outputs:
   ApiEndpoint:
     Value: !Sub "https://${ShortenerApi}.execute-api.${AWS::Region}.amazonaws.com"
